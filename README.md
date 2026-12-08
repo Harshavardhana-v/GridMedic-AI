@@ -52,21 +52,21 @@ EV Station Telemetry (Synthetic)
         React Dashboard
 ```
 
+
 ## Technology Stack
 
 | Component | Technologies |
 |---|---|
 | Frontend | React, TypeScript, Vite |
-| UI & Charts | Tailwind CSS, Recharts, Lucide React |
+| UI & Charts | CSS, Recharts, Lucide React |
 | API | Python, FastAPI, Pydantic |
 | Machine Learning | Scikit-learn, Isolation Forest |
 | Deep Learning | PyTorch, LSTM |
 | Retrieval | TF-IDF, Scikit-learn |
 | LLM | Ollama, Llama 3.2 |
 | Data Processing | NumPy, Pandas |
-| Database Support | PostgreSQL, SQLAlchemy |
-| Monitoring Support | Prometheus Client |
 | HTTP Client | Axios, HTTPX |
+
 
 ## Project Structure
 
