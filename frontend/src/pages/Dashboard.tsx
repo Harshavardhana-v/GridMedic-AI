@@ -6,7 +6,6 @@ import {
   Zap,
   AlertTriangle,
   Thermometer,
-
   RefreshCw
 } from "lucide-react";
 
@@ -48,6 +47,7 @@ function StatCard({
       </div>
 
       <h2>{value}</h2>
+
       <div className="stat-bottom">
         <span>{subtitle}</span>
       </div>
@@ -61,12 +61,15 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [apiStatus, setApiStatus] = useState<
+    "checking" | "connected" | "disconnected"
+  >("checking");
+
   async function loadDashboard() {
     try {
       setError("");
 
       const stationData = await getStations();
-      setStations(stationData);
 
       if (stationData.length > 0) {
         const telemetryData = await getStationTelemetry(
@@ -74,10 +77,19 @@ export default function Dashboard() {
         );
 
         setTelemetry(telemetryData);
+      } else {
+        setTelemetry([]);
       }
+
+      setStations(stationData);
+      setApiStatus("connected");
+
     } catch (err) {
       console.error(err);
+
+      setApiStatus("disconnected");
       setError("Unable to load backend telemetry. Check the API server.");
+
     } finally {
       setLoading(false);
     }
@@ -141,9 +153,12 @@ export default function Dashboard() {
         </div>
 
         <div className="topbar-right">
-          <div className="live-indicator">
+          <div className={`live-indicator ${apiStatus}`}>
             <span className="live-dot" />
-            API CONNECTED
+
+            {apiStatus === "checking" && "CHECKING API"}
+            {apiStatus === "connected" && "API CONNECTED"}
+            {apiStatus === "disconnected" && "API DISCONNECTED"}
           </div>
 
           <div className="date-label">

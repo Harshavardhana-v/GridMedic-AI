@@ -980,3 +980,14 @@ body,
     padding: 20px 14px;
   }
 }
+.live-indicator.checking .live-dot {
+  background: #f59e0b;
+}
+
+.live-indicator.connected .live-dot {
+  background: #22c55e;
+}
+
+.live-indicator.disconnected .live-dot {
+  background: #ef4444;
+}
