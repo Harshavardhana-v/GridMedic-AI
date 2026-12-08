@@ -1,0 +1,30 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Generated datasets and EDA outputs
+backend/datasets/ev_telemetry_features.csv
+backend/datasets/*.png
+backend/plots/
+backend/eda_outputs/
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

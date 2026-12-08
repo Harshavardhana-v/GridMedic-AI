@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "KB001",
+    "fault": "overheating",
+    "title": "EV connector overheating",
+    "description": "Connector temperature may rise due to excessive contact resistance, loose connections, damaged connectors, sustained high current, inadequate cooling, or environmental heat.",
+    "symptoms": [
+      "Connector temperature above normal operating range",
+      "Temperature rising over consecutive readings",
+      "Internal temperature increasing",
+      "Possible thermal shutdown"
+    ],
+    "checks": [
+      "Review connector temperature trends and compare them with internal temperature.",
+      "Check for visible connector damage or discoloration.",
+      "Have a qualified technician inspect contact resistance and connection integrity.",
+      "Review cooling and ventilation performance.",
+      "Compare current readings with the station's rated operating limits."
+    ],
+    "safety": "Do not touch or open energized charging equipment. Follow site isolation procedures and use a qualified technician."
+  },
+  {
+    "id": "KB002",
+    "fault": "voltage_instability",
+    "title": "Charging station voltage instability",
+    "description": "Abnormal voltage fluctuations can be associated with supply disturbances, loose electrical connections, overloaded circuits, or power quality issues.",
+    "symptoms": [
+      "Voltage deviating from its expected operating range",
+      "Fluctuating power output",
+      "Charging interruptions",
+      "Repeated electrical fault notifications"
+    ],
+    "checks": [
+      "Review voltage readings over time rather than relying on one measurement.",
+      "Compare station voltage with the site's supply measurements.",
+      "Review electrical fault logs and charging interruption records.",
+      "Have a qualified technician inspect supply connections and protection equipment.",
+      "Check whether other equipment on the same supply reports similar disturbances."
+    ],
+    "safety": "Electrical supply inspection must be performed by qualified personnel using approved site safety procedures."
+  },
+  {
+    "id": "KB003",
+    "fault": "communication_failure",
+    "title": "Charging station communication failure",
+    "description": "Communication errors may result from unstable network connectivity, faulty communication interfaces, server availability issues, or configuration problems.",
+    "symptoms": [
+      "Increasing communication error counts",
+      "Intermittent station connectivity",
+      "Delayed telemetry updates",
+      "Charging session status synchronization failures"
+    ],
+    "checks": [
+      "Review communication error frequency and timestamps.",
+      "Check network connectivity and latency.",
+      "Inspect station communication logs.",
+      "Verify backend service availability.",
+      "Review communication configuration and recent network changes."
+    ],
+    "safety": "Use approved remote diagnostics and station procedures. Do not bypass equipment safety or access controls."
+  }
+]
