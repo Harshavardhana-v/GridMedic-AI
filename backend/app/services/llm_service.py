@@ -1,16 +1,22 @@
 
 import json
 import httpx
+import os
 
 
 class DiagnosticLLM:
+
     def __init__(
-        self,
-        model="llama3.2",
-        base_url="http://localhost:11434"
+            self,
+            model="llama3.2",
+            base_url=None
     ):
-        self.model = model
-        self.base_url = base_url
+        self.model=model
+        self.base_url=base_url or os.getenv(
+            "OLLAMA_BASE_URL",
+            "http://localhost:11434"
+        )
+
 
     def generate_report(self, diagnostic, knowledge):
         prompt = f"""
